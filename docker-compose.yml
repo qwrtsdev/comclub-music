@@ -1,0 +1,12 @@
+# Optional. Put ADMIN_PASSWORD (and other settings) in .env next to this file.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
